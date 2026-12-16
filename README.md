@@ -157,6 +157,10 @@ Notebook 1 downloads `raw-v1.zip` (97 MB) on its first run and skips the downloa
 - **Country-level averages.** Differences between production systems within a country are not visible in national data.
 - **Missing data.** Missing values are reported, not filled, in the main analysis; Notebook 3 tests how filling them affects the results.
 
+## Use of AI tools
+
+AI tools were used in developing the code and documentation for this project, in line with IBS Budapest's Level 4 (AI-supported task completion) guidelines. All AI-generated contributions were reviewed, tested and edited by the author. A full disclosure, including the tools used, the tasks they supported and example prompts, is in the appendix of the thesis.
+
 ## Sources
 
 - FAO (2026). *FAOSTAT: Crops and livestock products.* https://www.fao.org/faostat/en/#data/QCL
