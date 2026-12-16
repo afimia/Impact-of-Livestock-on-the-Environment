@@ -1,0 +1,4 @@
+,Pearson r with PCA,Spearman rho with PCA,top-10 in common,Spearman rho with kg CO2e/kg
+PCA score (PC1),1.0,1.0,10,-0.8943633646221002
+Equal-weight score,0.9680100185159694,0.960440950038176,8,-0.7973441947835119
+PCA score without output per animal,0.8578315299410034,0.8511857130155343,4,-0.6687257695526566
