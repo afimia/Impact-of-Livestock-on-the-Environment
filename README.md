@@ -91,7 +91,7 @@ The data files are in the [`data/`](data) folder and attached to the [`data-v1` 
 |---|---|---|
 | `raw-v1.zip` (release only) | Downloaded from FAOSTAT and the World Bank | Original files, unchanged (about 1.7 GB unzipped, too large for the repository) |
 | `data/interim/*_selected.parquet` | Notebook 1 | Filtered extracts: selected countries, years and variables, before merging |
-| `production.parquet` (release) | Earlier version of Notebook 1 | Broader production extract used for the intensity check in Notebook 2 |
+| `production.parquet`, `emissions.parquet`, `land_use.parquet`, `gdp_per_capita.parquet` (release only) | Earlier version of Notebook 1 | Broader extracts; `production.parquet` is used for the intensity check in Notebook 2 |
 | `data/processed/country_year_panel.csv` | Notebook 1 | Merged panel: 198 countries × 24 years, 66 columns |
 | `data/processed/panel_clean.csv` | Notebook 2 | Cleaned country-year panel used for modelling |
 | `data/processed/country_avg.csv` | Notebook 2 | One row per country (164 countries), period averages |
@@ -165,6 +165,10 @@ Notebook 1 downloads `raw-v1.zip` (97 MB) on its first run and skips the downloa
 - World Bank (2026). *GDP per capita (constant 2015 US$)* [NY.GDP.PCAP.KD]. https://data.worldbank.org/indicator/NY.GDP.PCAP.KD
 
 Data © FAO and the World Bank, used under their terms of use.
+
+---
+
+*Afomia Tibebeselassie Terefe — The Impact of Livestock Production on the Environment. MSc thesis, International Business School, Budapest.*
 
 ---
 
