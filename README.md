@@ -169,8 +169,3 @@ Data © FAO and the World Bank, used under their terms of use.
 ---
 
 *Afomia Tibebeselassie Terefe — The Impact of Livestock Production on the Environment. MSc thesis, International Business School, Budapest.*
-
----
-
-*Afomia Tibebeselassie Terefe — The Impact of Livestock Production on the Environment. MSc thesis, International Business School, Budapest.*
-
