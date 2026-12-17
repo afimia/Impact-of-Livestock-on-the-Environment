@@ -34,8 +34,8 @@ Run the notebooks in order. Each one starts from the files saved by the previous
 | # | Notebook | What it does | Open |
 |---|---|---|---|
 | 1 | [`01_Data_Preparation.ipynb`](01_Data_Preparation.ipynb) | Selects real countries, the FAOSTAT variables and the years 2000–2023; adds World Bank GDP per capita; builds the country-year panel and the indicators | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/afimia/Impact-of-Livestock-on-the-Environment/blob/main/01_Data_Preparation.ipynb) |
-| 2 | [`02_EDA.ipynb`](02_EDA.ipynb) | Cleans the panel (CO₂ equivalent, missing values, outliers, cleaning rules) and explores emissions by meat type, country, region and income group | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/afimia/Impact-of-Livestock-on-the-Environment/blob/main/02_EDA.ipynb) |
-| 3 | [`03_Modelling.ipynb`](03_Modelling.ipynb) | PCA production-intensity score, country clusters, predictive models, SHAP and permutation importance, residual checks and a meat-mix scenario | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/afimia/Impact-of-Livestock-on-the-Environment/blob/main/03_Modelling.ipynb) |
+| 2 | [`02_EDA_Livestock_Production.ipynb`](02_EDA_Livestock_Production.ipynb) | Cleans the panel (CO₂ equivalent, missing values, outliers, cleaning rules) and explores emissions by meat type, country, region and income group | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/afimia/Impact-of-Livestock-on-the-Environment/blob/main/02_EDA_Livestock_Production.ipynb) |
+| 3 | [`03_Livestock_Emissions_Modelling.ipynb`](03_Livestock_Emissions_Modelling.ipynb) | PCA production-intensity score, country clusters, predictive models, SHAP and permutation importance, residual checks and a meat-mix scenario | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/afimia/Impact-of-Livestock-on-the-Environment/blob/main/03_Livestock_Emissions_Modelling.ipynb) |
 
 ## Workflow
 
@@ -64,8 +64,8 @@ Figures below are taken from the notebook outputs; the full tables are in [`resu
 - Cluster 2 produces 12.5% of the meat but 43% of the emissions.
 
 **What explains emission intensity**
-- Test-year R² (2019–2023): Random Forest 0.878, XGBoost 0.756, linear regression 0.705. Linear regression performs better on countries not seen in training.
-- In the XGBoost model, GDP per capita has the largest contribution to the predictions (36.1%), followed by the pig and poultry share of meat (24.4%) and poultry density (23.4%).
+- Test-year R² (2019–2023): XGBoost 0.884, Random Forest 0.873, linear regression 0.705. Linear regression performs better on countries not seen in training (grouped CV R² 0.719 vs 0.663 for XGBoost).
+- In the XGBoost model, GDP per capita has the largest contribution to the predictions (32.7% of SHAP importance), followed by poultry density (24.7%) and the pig and poultry share of meat (20.6%).
 
 **Scenario**
 - Under the scenario's assumptions, replacing 5%, 10% and 20% of beef and buffalo production with poultry gives estimated emission reductions of 3.6%, 7.1% and 14.2% across the clustered countries.
@@ -104,7 +104,7 @@ The data files are in the [`data/`](data) folder and attached to the [`data-v1` 
 | Target | Emissions per kg of meat (kg CO₂e/kg), log10-transformed |
 | Predictors | Pig and poultry share of meat; GDP per capita; cattle and buffalo, sheep and goat, and poultry per hectare of agricultural land (log10 where skewed) |
 | Train / test split | By year: 2000–2018 for training, 2019–2023 for testing |
-| Cross-validation | GroupKFold by country, so a country never appears in both training and validation folds |
+| Cross-validation | Walk-forward by year (5 folds, validation years 2014–2018) for tuning; GroupKFold by country as a secondary check on unseen countries |
 | Dimension reduction | PCA on six production indicators, compared with an equal-weight score |
 | Segmentation | K-means, checked against hierarchical clustering |
 | Models | Mean baseline, linear regression (country-clustered standard errors), Random Forest, XGBoost |
@@ -115,20 +115,23 @@ The data files are in the [`data/`](data) folder and attached to the [`data-v1` 
 
 ```
 ├── 01_Data_Preparation.ipynb
-├── 02_EDA.ipynb
-├── 03_Modelling.ipynb
+├── 02_EDA_Livestock_Production.ipynb
+├── 03_Livestock_Emissions_Modelling.ipynb
+├── Output_Figures/
+│   ├── EDA/                 figures from Notebook 2 (PNG, world map also as HTML)
+│   └── Modelling/           figures from Notebook 3 (png/ and html/)
 ├── data/
 │   ├── README.md
 │   ├── raw/                 README only; raw files are in the release (raw-v1.zip)
 │   ├── interim/             filtered extracts from Notebook 1
-│   └── processed/           country_year_panel.csv, panel_clean.csv, country_avg.csv, balanced.csv
-├── results/
-│   ├── tables/              01_ … 29_ result tables (CSV)
-│   ├── models/              fitted models (joblib) and XGBoost in native JSON format
-│   ├── manifest.json        run record: settings, row counts, library versions, file list
-│   ├── tuned_params.json    chosen hyperparameters
-│   ├── search_spaces.json   tuning ranges
-│   └── requirements.txt     library versions used for the modelling run
+│   ├── processed/           country_year_panel.csv and broader parquet extracts
+│   └── results/
+│       ├── tables/          result tables (CSV)
+│       ├── models/          fitted models (joblib) and XGBoost in native JSON format
+│       ├── manifest.json    run record: settings, row counts, library versions, file list
+│       ├── tuned_params.json
+│       ├── search_spaces.json
+│       └── requirements.txt
 └── README.md
 ```
 
